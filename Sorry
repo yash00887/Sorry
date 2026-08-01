@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Babyy 💜</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #e0c3fc, #fbc2eb);
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.container {
+    padding: 20px;
+}
+
+.section {
+    background: white;
+    margin: 25px 0;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    background: #ff4d6d;
+    color: white;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+#noBtn {
+    position: relative;
+}
+
+.hidden {
+    display: none;
+}
+
+/* hearts */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+    0% {transform: translateY(0); opacity: 1;}
+    100% {transform: translateY(-100vh); opacity: 0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>💜 For My Babyy (Navya)</h1>
+
+<div class="section">
+<h2>😔 I’m Sorry</h2>
+<p>
+Babyy… aaj jo bhi hua please leave it 👉🏻👈🏻 <br>
+I’m really really sorry babyyy 🩵🫂 <br>
+Tere bina sab adhura lagta hai ❤️
+</p>
+</div>
+
+<div class="section">
+<h2>🥺 Forgive Me?</h2>
+
+<button onclick="yesClick()">YES 💖</button>
+<button id="noBtn" onmouseover="moveNo()">NO 😭</button>
+
+<p id="result" class="hidden"></p>
+
+</div>
+
+</div>
+
+<script>
+
+// YES click
+function yesClick() {
+    let msg = document.getElementById("result");
+    msg.innerHTML = "Yayyy 😭💖 I love you so much babyyyy 🫂💜";
+    msg.classList.remove("hidden");
+
+    // hearts blast
+    for(let i=0;i<30;i++){
+        let heart = document.createElement("div");
+        heart.className="heart";
+        heart.innerHTML="💖";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.fontSize=(Math.random()*20+15)+"px";
+        document.body.appendChild(heart);
+
+        setTimeout(()=>heart.remove(),5000);
+    }
+}
+
+// NO button move
+function moveNo() {
+    let btn = document.getElementById("noBtn");
+    btn.style.position="absolute";
+    btn.style.top=Math.random()*80+"%";
+    btn.style.left=Math.random()*80+"%";
+}
+
+</script>
+
+</body>
+</html>
